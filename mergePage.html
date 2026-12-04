@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Fieldnotes — Ideas for a more inspired day</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2925;
+      --muted: #68746d;
+      --paper: #f7f6f2;
+      --green: #315b49;
+      --lime: #d7ed9b;
+      --line: #e4e6df;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 82px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -1px;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--green); }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible { color: var(--green); }
+
+    .header-link {
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink) !important;
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 540px;
+      margin: 0 auto;
+      padding: 76px 0 84px;
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 590px;
+      margin: 0;
+      font-size: clamp(48px, 6.3vw, 78px);
+      font-weight: 600;
+      letter-spacing: -5px;
+      line-height: .99;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 430px;
+      margin: 24px 0 30px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible { background: #244536; }
+
+    .hero-art {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #e6eddf;
+    }
+
+    .art-orbit {
+      position: absolute;
+      width: 270px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(49, 91, 73, .24);
+      border-radius: 50%;
+    }
+
+    .art-orbit::before,
+    .art-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(49, 91, 73, .2);
+      border-radius: 50%;
+    }
+
+    .art-orbit::before { inset: 24px; }
+    .art-orbit::after { inset: 52px; }
+
+    .art-card {
+      position: relative;
+      z-index: 1;
+      width: min(270px, 72%);
+      padding: 24px;
+      transform: rotate(-4deg);
+      border-radius: 6px;
+      background: #fffefa;
+      box-shadow: 0 18px 50px rgba(37, 57, 43, .14);
+    }
+
+    .art-card-label {
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .art-card h2 {
+      margin: 0 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .art-card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .art-dot {
+      position: absolute;
+      width: 54px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .art-dot.one { top: 16%; right: 17%; }
+    .art-dot.two { bottom: 14%; left: 14%; width: 30px; background: #c4d5c1; }
+
+    .section {
+      border-top: 1px solid var(--line);
+      background: #fffefa;
+    }
+
+    .section-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 72px 0 78px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      max-width: 490px;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -2px;
+      line-height: 1.08;
+    }
+
+    .section-heading p {
+      max-width: 300px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .stories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .story {
+      min-height: 185px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .story-number {
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+    }
+
+    .story h3 {
+      margin: 28px 0 8px;
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .story p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .site-header { min-height: 70px; }
+      .site-nav { gap: 16px; }
+      .site-nav a:not(.header-link) { display: none; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 66px 0;
+      }
+      h1 { letter-spacing: -3px; }
+      .hero-art { min-height: 300px; }
+      .section-inner { padding: 56px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .stories { grid-template-columns: 1fr; }
+      .story { min-height: 155px; }
+      .story h3 { margin-top: 20px; }
+    }
+
+    @media (max-width: 420px) {
+      .site-header,
+      .hero,
+      .section-inner,
+      .site-footer { width: calc(100% - 36px); }
+      .site-footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Fieldnotes home">field<span>notes</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a>
+      <a href="#about">Our approach</a>
+      <a class="header-link" href="#discover">Explore stories</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <p class="eyebrow">A little inspiration, every day</p>
+        <h1>Make room for <em>what matters.</em></h1>
+        <p class="hero-copy">
+          Thoughtful ideas and fresh perspectives to help you find more meaning
+          in the everyday.
+        </p>
+        <a class="button" href="#discover">Find your next read <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-orbit"></span>
+        <span class="art-dot one"></span>
+        <span class="art-dot two"></span>
+        <article class="art-card">
+          <p class="art-card-label">A note to begin</p>
+          <h2>Small steps can lead somewhere wonderful.</h2>
+          <div class="art-card-footer">Read in 4 minutes&nbsp; ↗</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="discover">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Ideas worth taking with you.</h2>
+          <p>Explore a few places to start. There's always something new to discover.</p>
+        </div>
+        <div class="stories">
+          <article class="story">
+            <span class="story-number">01</span>
+            <h3>Live with intention</h3>
+            <p>Simple ways to make the everyday feel a little more meaningful.</p>
+          </article>
+          <article class="story">
+            <span class="story-number">02</span>
+            <h3>Find fresh perspective</h3>
+            <p>New ways of seeing familiar things, and room for what comes next.</p>
+          </article>
+          <article class="story">
+            <span class="story-number">03</span>
+            <h3>Make time to create</h3>
+            <p>Good prompts and thoughtful advice for your next big idea.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#" aria-label="Fieldnotes home">field<span>notes</span></a>
+    <span>Ideas for a more inspired day.</span>
+  </footer>
+</body>
+</html>
